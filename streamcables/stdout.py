@@ -1,12 +1,11 @@
-import maya
+from datetime import datetime
 
 from .logger import logging
 
 
 def publish(info):
-    m = maya.now().local_datetime()
     print()
-    print(m)
+    print(datetime.now().astimezone())
     print("Now playing:", info["now"])
 
 

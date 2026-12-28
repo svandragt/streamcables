@@ -15,7 +15,6 @@ dependencies = [
     "beautifulsoup4",
     "requests",
     "toml",
-    "maya",
     "tweepy",
     "appdirs",
 ]

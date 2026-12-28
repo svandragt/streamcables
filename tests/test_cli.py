@@ -4,7 +4,11 @@ import sys
 
 
 def test_first_run_creates_settings_file(tmp_path):
-    env = {**os.environ, "XDG_DATA_HOME": str(tmp_path)}
+    # appdirs uses HOME on macOS and XDG_DATA_HOME on Linux.
+    env = {**os.environ, "HOME": str(tmp_path), "XDG_DATA_HOME": str(tmp_path)}
+    data_dir = tmp_path
+    if sys.platform == "darwin":
+        data_dir = tmp_path / "Library" / "Application Support"
 
     result = subprocess.run(
         [sys.executable, "-m", "streamcables.streamcables"],
@@ -15,5 +19,5 @@ def test_first_run_creates_settings_file(tmp_path):
         text=True,
     )
 
-    assert (tmp_path / "StreamCables" / "settings.toml").exists()
+    assert (data_dir / "StreamCables" / "settings.toml").exists()
     assert "Traceback" not in result.stderr

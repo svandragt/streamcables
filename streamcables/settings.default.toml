@@ -6,6 +6,10 @@
 #[icecast]
 #url="http://link.to.icecast/status.xsl"
 
+# For SHOUTcast, set reader = 'shoutcast' in [main] and uncomment these lines.
+#[shoutcast]
+#url="http://localhost:8000/stats?sid=1&json=1"
+
 #[twitter]
 #consumer-key="my app key"
 #consumer-secret="my app secret"

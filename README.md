@@ -5,6 +5,7 @@ StreamCables connects to audio streams and sends the metadata to other places. I
 Currently it supports these readers:
 
   - Icecast
+  - SHOUTcast
 
 Currently it supports these writers:
 
@@ -51,5 +52,16 @@ url="http://localhost:8000/status.xsl"
 consumer-key="Your twitter app consumer key"
 consumer-secret="Your twitter app consumer secret"
 ```
+
+## SHOUTcast
+
+Set `reader = 'shoutcast'` under `[main]` and add the public status URL for your stream:
+
+```toml
+[shoutcast]
+url = "http://localhost:8000/stats?sid=1&json=1"
+```
+
+For DNAS 2.x, replace `sid=1` with your stream ID and keep `json=1`. For legacy servers, use the `/7.html` URL instead. If the source is offline or has no current title, StreamCables skips that poll and tries again at the next refresh.
 
 For details on how readers and writers work, and how to add your own, see [AGENTS.md](AGENTS.md#architecture).

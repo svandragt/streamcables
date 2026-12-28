@@ -33,9 +33,10 @@ To add a new reader or writer, add a module at `streamcables/<name>.py` exposing
 
 Existing plugins:
 - `icecast.py` — reader; scrapes an icecast `status.xsl` page with BeautifulSoup for the currently-playing track.
+- `shoutcast.py` — reader for the SHOUTcast DNAS JSON stats and legacy `7.html` endpoints.
 - `stdout.py` — writer; prints to the screen.
 - `twitter.py` — writer; posts to Twitter via tweepy, handling OAuth token storage/refresh under the user's app data dir.
 
 ## Settings
 
-Config is TOML, loaded by `settings.py:init()` from an OS-specific app data dir (via `appdirs.AppDirs("StreamCables", "NoNoTools")`), not from the repo. If the file doesn't exist, it's copied from `streamcables/settings.default.toml` and the process exits, prompting the user to edit it and rerun. See `README.md` for the settings file format (`[main]`, `[icecast]`, `[twitter]` sections).
+Config is TOML, loaded by `settings.py:init()` from an OS-specific app data dir (via `appdirs.AppDirs("StreamCables", "NoNoTools")`), not from the repo. If the file doesn't exist, it's copied from `streamcables/settings.default.toml` and the process exits, prompting the user to edit it and rerun. See `README.md` for the settings file format (`[main]`, `[icecast]`, `[shoutcast]`, `[twitter]` sections).
